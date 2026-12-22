@@ -15,7 +15,7 @@ function sendJson(res, status, payload) {
 }
 
 function broadcast(event, payload) {
-  const frame = `event: ${event}\\ndata: ${JSON.stringify(payload)}\\n\\n`;
+  const frame = `event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`;
   for (const client of clients) client.write(frame);
 }
 
@@ -57,7 +57,7 @@ const server = http.createServer(async (req, res) => {
       'cache-control': 'no-cache',
       connection: 'keep-alive'
     });
-    res.write(`event: history\\ndata: ${JSON.stringify(messages)}\\n\\n`);
+    res.write(`event: history\ndata: ${JSON.stringify(messages)}\n\n`);
     clients.add(res);
     res.on('close', () => clients.delete(res));
     return;
